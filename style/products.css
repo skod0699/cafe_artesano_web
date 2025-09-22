@@ -1,0 +1,185 @@
+/* ==============================
+   MENÚ DE RESTAURANTE - PRODUCTOS RECTANGULARES
+============================= */
+.products {
+    padding: 80px 20px 60px 20px;
+    text-align: center;
+}
+
+.products h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #222;
+    font-family: 'Pacifico', cursive;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+.products h2::after {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(to right, #8B5E3C, #C89B6D);
+    bottom: 0;
+    left: 20%;
+    border-radius: 2px;
+}
+
+/* PRODUCT CARDS - DISEÑO PC */
+.product-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 por fila en PC */
+    gap: 12px;
+    justify-items: center;
+}
+
+.card {
+    display: flex;
+    background-color: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    width: 300px;
+    height: 120px;
+    padding: 10px 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    align-items: center;
+    gap: 15px;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.card img {
+    width: 90px;
+    height: 90px;
+    border-radius: 15px;
+    object-fit: cover;
+    border: 2px solid rgba(0,0,0,0.08);
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+
+.card-info h3 {
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.card-info .price {
+    font-size: 1rem;
+    color: #8B5E3C;
+    font-weight: 500;
+}
+
+.card-info .add-cart {
+    padding: 5px 12px;
+    font-size: 0.9rem;
+    background-color: transparent;
+    color: #333;
+    border: 1px solid #8B5E3C;
+    border-radius: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: fit-content;
+}
+
+.card-info .add-cart:hover {
+    background-color: #8B5E3C;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* ==============================
+   RESPONSIVE
+============================= */
+@media (max-width: 1024px) {
+    .product-cards {
+        grid-template-columns: repeat(2, 1fr); /* 2 por fila en tablet */
+    }
+
+    .card {
+        max-width: 260px;
+        height: auto; /* altura automática */
+        flex-direction: row;
+        padding: 10px;
+    }
+
+    .card img {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-cards {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* flexible móvil */
+    }
+
+    .card {
+        max-width: 220px;
+        height: auto;
+        flex-direction: row;
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .card img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .card-info h3 {
+        font-size: 1rem;
+    }
+
+    .card-info .price {
+        font-size: 0.95rem;
+    }
+
+    .card-info .add-cart {
+        font-size: 0.85rem;
+        padding: 4px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-cards {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    .card {
+        max-width: 180px;
+        height: auto;
+    }
+
+    .card img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .card-info h3 {
+        font-size: 0.95rem;
+    }
+
+    .card-info .price {
+        font-size: 0.9rem;
+    }
+
+    .card-info .add-cart {
+        font-size: 0.8rem;
+        padding: 3px 8px;
+    }
+}

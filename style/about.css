@@ -1,0 +1,97 @@
+/* ==============================
+   ABOUT / NOSOTROS
+============================= */
+.about {
+    padding: 100px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+    background-color: #f8f8f8; /* Fondo claro */
+}
+
+.about-intro {
+    max-width: 900px;
+    text-align: center;
+}
+
+.about-intro h2 {
+    font-size: 2.5rem;
+    color: #222; /* Letras oscuras */
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Cambiamos el texto "Sobre Nosotros" a "Nosotros" */
+.about-intro h2::after {
+    content: "Nosotros";
+}
+
+.about-intro p {
+    font-size: 1.1rem;
+    color: #333;
+    line-height: 1.8;
+}
+
+/* ==============================
+   GALERÍA DE CAFÉ
+============================= */
+.about-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+    justify-items: center;
+}
+
+.about-gallery img {
+    width: 100%;           /* ocupa todo el ancho disponible */
+    height: auto;           /* altura automática según proporción */
+    object-fit: contain;    /* se ve completa, no se recorta */
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    background-color: rgba(255,255,255,0.05);
+}
+
+.about-gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* ==============================
+   RESPONSIVE
+============================= */
+@media (max-width: 1024px) {
+    .about-gallery {
+        gap: 15px;
+    }
+    .about-gallery img {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-intro h2 {
+        font-size: 2rem;
+    }
+    .about-intro p {
+        font-size: 1rem;
+    }
+    .about-gallery img {
+        max-width: 95%;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-intro h2 {
+        font-size: 1.7rem;
+    }
+    .about-gallery img {
+        max-width: 100%;
+        border-radius: 12px;
+    }
+}

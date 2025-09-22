@@ -1,0 +1,209 @@
+/* ==============================
+   HEADER PREMIUM STICKY
+============================= */
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.4s, padding 0.4s;
+    backdrop-filter: blur(8px);
+    background-color: rgba(0,0,0,0.25);
+    box-sizing: border-box;
+}
+
+/* Contenedor del header */
+.header-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap; /* siempre en una línea */
+}
+
+/* Logo y texto */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* más compacto */
+}
+
+.logo img {
+    height: 45px;
+    transition: height 0.4s, transform 0.3s;
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+}
+
+.logo-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    font-family: 'Pacifico', cursive;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+    transition: font-size 0.4s;
+}
+
+/* Menú */
+nav ul {
+    display: flex;
+    gap: 8px; /* más compacto */
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto; /* permite scroll horizontal si hace falta */
+}
+
+nav ul li a {
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 5px;
+    color: #fff;
+    position: relative;
+    transition: all 0.3s;
+    text-decoration: none;
+    white-space: nowrap; /* evita que el texto se rompa */
+    font-size: 0.9rem;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #ffd700;
+    transition: width 0.3s;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* Carrito */
+.cart-icon {
+    margin-left: 10px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #fff;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.cart-icon:hover {
+    color: #ffd700;
+    transform: scale(1.05);
+}
+
+/* ==============================
+   EFECTO SCROLL
+============================= */
+header.scrolled {
+    background-color: rgba(0,0,0,0.85);
+    padding: 8px 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+header.scrolled .logo img {
+    height: 38px;
+}
+
+header.scrolled .logo-text,
+header.scrolled nav ul li a,
+header.scrolled .cart-icon {
+    color: #fff;
+}
+
+header.scrolled .logo-text {
+    font-size: 1.1rem;
+}
+
+/* ==============================
+   RESPONSIVE 481px - 768px
+============================= */
+@media (min-width: 481px) and (max-width: 768px) {
+    header {
+        padding: 8px 10px;
+    }
+    header.scrolled {
+        padding: 5px 10px;
+    }
+
+    .logo img {
+        height: 35px;
+    }
+    header.scrolled .logo img {
+        height: 30px;
+    }
+
+    .logo-text {
+        font-size: 1rem;
+    }
+    header.scrolled .logo-text {
+        font-size: 0.9rem;
+    }
+
+    nav ul {
+        gap: 5px;
+    }
+
+    nav ul li a {
+        padding: 3px 6px;
+        font-size: 0.85rem;
+    }
+
+    .cart-icon {
+        font-size: 1rem;
+        margin-left: 5px;
+    }
+}
+
+/* ==============================
+   RESPONSIVE MÓVIL ≤480px
+============================= */
+@media (max-width: 480px) {
+    header {
+        padding: 5px 8px;
+    }
+    header.scrolled {
+        padding: 3px 8px;
+    }
+
+    .logo img {
+        height: 30px;
+    }
+    header.scrolled .logo img {
+        height: 25px;
+    }
+
+    .logo-text {
+        font-size: 0.95rem;
+    }
+    header.scrolled .logo-text {
+        font-size: 0.85rem;
+    }
+
+    nav ul {
+        gap: 4px;
+    }
+
+    nav ul li a {
+        padding: 2px 5px;
+        font-size: 0.8rem;
+    }
+
+    .cart-icon {
+        font-size: 0.95rem;
+        margin-left: 4px;
+    }
+}

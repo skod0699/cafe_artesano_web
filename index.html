@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Artesano</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" />
+
+<!-- CSS por secciones -->
+<link rel="stylesheet" href="style/base.css">
+<link rel="stylesheet" href="style/header.css">
+<link rel="stylesheet" href="style/hero.css">
+<link rel="stylesheet" href="style/products.css">
+<link rel="stylesheet" href="style/about.css">
+<link rel="stylesheet" href="style/contact.css">
+<link rel="stylesheet" href="style/cart.css">
+<link rel="stylesheet" href="style/footer.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-container">
+        <div class="logo">
+            <img src="img/logo.png" alt="Café Artesano">
+            <span class="logo-text">Café Artesano</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#products">Productos</a></li>
+                <li><a href="#about">Nosotros</a></li>
+                <li><a href="#about-gallery">Galería</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" id="cart-btn">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-overlay">
+        <img src="img/logo.png" alt="Café Artesano" class="hero-logo">
+        <h1>Bienvenido a Café Artesano</h1>
+        <p>Disfruta del mejor café con estilo y sabor único</p>
+        <a href="#products" class="btn">Ver Productos</a>
+    </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="products" id="products">
+    <h2>Nuestros Productos</h2>
+    <div class="product-cards">
+        <div class="card" data-name="Mocca" data-price="4.0">
+            <img src="img/mocca.jpg" alt="Mocca">
+            <div class="card-info">
+                <h3>Mocca</h3>
+                <div class="price">$4.00</div>
+                <button class="add-cart">Agregar al carrito</button>
+            </div>
+        </div>
+        <div class="card" data-name="Flat" data-price="4.0">
+            <img src="img/flat.jpg" alt="Flat">
+            <div class="card-info">
+                <h3>Flat</h3>
+                <div class="price">$4.00</div>
+                <button class="add-cart">Agregar al carrito</button>
+            </div>
+        </div>
+        <div class="card" data-name="Expreso" data-price="3.0">
+            <img src="img/expreso.jpg" alt="Expreso">
+            <div class="card-info">
+                <h3>Expreso</h3>
+                <div class="price">$3.00</div>
+                <button class="add-cart">Agregar al carrito</button>
+            </div>
+        </div>
+        <div class="card" data-name="Espresso Macchiato" data-price="4.5">
+            <img src="img/espresso macchiato.jpg" alt="Espresso Macchiato">
+            <div class="card-info">
+                <h3>Espresso Macchiato</h3>
+                <div class="price">$4.50</div>
+                <button class="add-cart">Agregar al carrito</button>
+            </div>
+        </div>
+        <div class="card" data-name="Capuccino" data-price="4.5">
+            <img src="img/capuccino.jpg" alt="Capuccino">
+            <div class="card-info">
+                <h3>Capuccino</h3>
+                <div class="price">$4.50</div>
+                <button class="add-cart">Agregar al carrito</button>
+            </div>
+        </div>
+        <div class="card" data-name="Bombón" data-price="4.5">
+            <img src="img/bombon.jpg" alt="Bombón">
+            <div class="card-info">
+                <h3>Bombón</h3>
+                <div class="price">$4.50</div>
+                <button class="add-cart">Agregar al carrito</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NOSOTROS / ABOUT -->
+<section class="about" id="about">
+    <!-- Introducción -->
+    <div class="about-intro">
+        <h2>Nosotros</h2>
+        <p>En Café Artesano nos apasiona el café. Seleccionamos los mejores granos y los preparamos con dedicación para que cada taza sea una experiencia única.</p>
+    </div>
+
+    <!-- GALERÍA DE CAFÉ -->
+    <h3 class="about-gallery-title" id="about-gallery">Galería de Nuestros Cafés</h3>
+    <div class="about-gallery">
+        <img src="img/artt.jpg" alt="Arte en café">
+        <img src="img/filtro.jpg" alt="Café filtrado">
+        <img src="img/chemex.jpg" alt="Preparación Chemex">
+        <img src="img/arttlate.jpg" alt="Latte Art">
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact-section" id="contact">
+    <h2>Contacto</h2>
+    <div class="contact-info">
+        <p><i class="fas fa-phone"></i> +598 123 456 789</p>
+        <p><i class="fas fa-envelope"></i> info@cafeartesano.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> Calle Falsa 123, Montevideo, Uruguay</p>
+    </div>
+</section>
+
+<!-- CARRITO -->
+<div id="cart-overlay">
+    <div id="cart-container">
+        <h2>Mi Carrito</h2>
+        <ul id="cart-items"></ul>
+        <p id="cart-total">Total: $0.00</p>
+        <button id="checkout">Finalizar Compra</button>
+        <button id="close-cart">Cerrar</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2025 Café Artesano. Todos los derechos reservados.</p>
+    <div class="socials">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+</footer>
+
+<!-- JS -->
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+/* ==============================
+   GALERÍA DE NUESTROS CAFÉS MODERNA
+============================= */
+.about-gallery-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.5rem;
+    text-align: center;
+    margin: 60px 0 40px;
+    color: #2c2c2c;
+    position: relative;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.about-gallery-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(to right, #8B5E3C, #C89B6D);
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+.about-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    padding: 0 30px 80px;
+    justify-items: center;
+}
+
+/* Contenedor de imagen flexible */
+.about-gallery img {
+    width: 100%;      /* ocupa todo el ancho del contenedor */
+    height: auto;     /* altura automática según proporción de la imagen */
+    border-radius: 15px;
+    object-fit: none; /* importante: no recorta */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+    background-color: rgba(255,255,255,0.05);
+}
+
+.about-gallery img:hover {
+    transform: scale(1.06);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .about-gallery img {
+        max-width: 90%;
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-gallery-title {
+        font-size: 2rem;
+    }
+    .about-gallery {
+        gap: 15px;
+    }
+    .about-gallery img {
+        max-width: 95%;
+        height: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-gallery-title {
+        font-size: 1.7rem;
+    }
+    .about-gallery img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+    }
+}

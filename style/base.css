@@ -1,0 +1,117 @@
+/* ==============================
+   RESET Y BASE MODERNO
+============================= */
+
+/* Reset global ligero y moderno */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: url('../img/fondo.png') no-repeat center top;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #222;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.3s ease;
+}
+
+/* Enlaces */
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+a:hover {
+    color: #c49a6c; /* dorado suave tipo café */
+    transform: translateY(-2px);
+}
+
+/* Listas */
+ul {
+    list-style: none;
+}
+
+/* Contenedores generales */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Animaciones suaves */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Secciones con fade-in */
+.fade-section {
+    opacity: 0;
+    animation: fadeInUp 0.8s forwards;
+}
+
+/* Botones base */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.btn-primary {
+    background-color: rgba(196,154,108,0.85);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: rgba(196,154,108,1);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Imágenes globales */
+img {
+    max-width: 100%;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+img:hover {
+    transform: scale(1.03);
+    filter: brightness(1.05);
+}
+
+/* Responsive global */
+@media (max-width: 1024px) {
+    html { font-size: 15px; }
+}
+
+@media (max-width: 768px) {
+    html { font-size: 14px; }
+    .btn { padding: 10px 20px; }
+}
+
+@media (max-width: 480px) {
+    html { font-size: 13px; }
+    .container { width: 95%; }
+    .btn { padding: 8px 18px; font-size: 0.9rem; }
+}

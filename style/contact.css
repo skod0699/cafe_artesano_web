@@ -1,0 +1,109 @@
+/* ==============================
+   CONTACTO MODERNO - YIN-YANG
+============================= */
+.contact-section {
+    padding: 80px 20px;
+    text-align: center;
+    border-radius: 15px;
+    max-width: 900px;
+    margin: 50px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    font-weight: 300;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.15) 50%, rgba(0,0,0,0.15) 50%);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.contact-section h2 {
+    font-family: 'Georgia', serif;
+    font-size: 2.2rem;
+    color: #2c2c2c; /* más elegante que negro puro */
+    font-weight: 700;
+    text-shadow: 0.5px 0.5px 3px rgba(255,255,255,0.25);
+    position: relative;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+.contact-section h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, #8B5E3C, #C89B6D);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.contact-card {
+    background-color: rgba(255,255,255,0.08);
+    border-radius: 15px;
+    padding: 20px 18px;
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    cursor: pointer;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    background-color: rgba(255,255,255,0.18);
+}
+
+.contact-card i {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 15px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.contact-card:hover i {
+    color: #ffe5b4;
+    transform: scale(1.1);
+}
+
+.contact-card p {
+    color: #fff;
+    font-size: 1rem;
+    text-align: center;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Animación */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(15px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .contact-info { gap: 20px; }
+    .contact-card { width: 200px; padding: 18px; }
+}
+
+@media (max-width: 768px) {
+    .contact-section { padding: 60px 15px; gap: 20px; }
+    .contact-info { flex-direction: column; align-items: center; }
+    .contact-card { width: 80%; }
+    .contact-section h2 { font-size: 2rem; }
+}
+
+@media (max-width: 480px) {
+    .contact-card { width: 90%; padding: 15px; }
+    .contact-section h2 { font-size: 1.7rem; }
+}
